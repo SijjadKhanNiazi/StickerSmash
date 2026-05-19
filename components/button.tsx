@@ -4,9 +4,10 @@ import { FontAwesome } from "@expo/vector-icons";
 type Props = {
   label: string;
   theme?: "primary" | "secondary";
+  onPress?: () => void;
 };
 
-export default function Button({ label, theme = "secondary" }: Props) {
+export default function Button({ label, theme = "secondary", onPress }: Props) {
   if (theme === "primary") {
     return (
       <View
@@ -16,8 +17,11 @@ export default function Button({ label, theme = "secondary" }: Props) {
         ]}
       >
         <Pressable
-          style={[styles.btn, { backgroundColor: "#fff" }]}
-          onPress={() => alert("You pressed a button")}
+          style={({ pressed }) => [
+            styles.btn,
+            { backgroundColor: pressed ? "#f0f0f0" : "#fff" },
+          ]}
+          onPress={onPress}
         >
           <FontAwesome
             name="picture-o"
@@ -34,8 +38,8 @@ export default function Button({ label, theme = "secondary" }: Props) {
   return (
     <View style={styles.buttonContainer}>
       <Pressable
-        style={styles.btn}
-        onPress={() => alert("You pressed a button")}
+        style={({ pressed }) => [styles.btn, { opacity: pressed ? 0.7 : 1 }]}
+        onPress={onPress}
       >
         <Text style={styles.btnLabel}>{label}</Text>
       </Pressable>
